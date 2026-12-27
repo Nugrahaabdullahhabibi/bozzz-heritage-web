@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth horizontal hide-scrollbar utility for narrow flavor bar overflow if ever needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes bozzz-can-float {
+  0%,
+  100% {
+    transform: translate3d(0, -6px, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@keyframes bozzz-shadow-breathe {
+  0%,
+  100% {
+    transform: scaleX(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scaleX(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes bozzz-ingredient-drift {
+  0%,
+  100% {
+    transform: translate3d(
+        calc(var(--float-x, 4px) * -1),
+        calc(var(--float-y, 8px) * -1),
+        0
+      )
+      rotate(var(--rot-min, -6deg));
+  }
+  50% {
+    transform: translate3d(var(--float-x, 4px), var(--float-y, 8px), 0)
+      rotate(var(--rot-max, 6deg));
+  }
+}
+
+.bozzz-can-float {
+  animation: bozzz-can-float 3.8s ease-in-out infinite;
+}
+
+.bozzz-shadow-breathe {
+  animation: bozzz-shadow-breathe 3.8s ease-in-out infinite;
+}
+
+.bozzz-ingredient-drift {
+  animation: bozzz-ingredient-drift var(--float-dur, 7.5s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bozzz-can-float,
+  .bozzz-shadow-breathe,
+  .bozzz-ingredient-drift {
+    animation: none;
+  }
+}

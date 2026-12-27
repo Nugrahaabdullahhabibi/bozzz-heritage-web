@@ -1,0 +1,6 @@
+{
+  "name": "Nara Beverage",
+  "description": "Landing page interaktif untuk brand minuman modern dengan 6 varian rasa segar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
